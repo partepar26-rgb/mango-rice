@@ -8,6 +8,10 @@ Waybar, foot, fuzzel, mako, pywal, btop, cava, fastfetch, Neovim и GTK-тема
 сгенерированные ассеты; личные настройки выносятся в отдельный приватный
 оверлей.
 
+## Превью
+
+![Превью рабочего стола mango-rice](assets/preview.png)
+
 ## Установка
 
 Требования: Void Linux (glibc, x86_64), обычный пользователь, `xbps-install` и
@@ -201,7 +205,7 @@ monitorrule=name:^DP-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1
 
 ## Структура
 
-`dotfiles/` — конфиги и скрипты · `assets/` — обои по умолчанию и запасная
+`dotfiles/` — конфиги и скрипты · `assets/` — превью, обои по умолчанию и запасная
 палитра · `packages/` — списки пакетов Void · `build/` и `patches/` — сборка
 mango-ext · `system/` — помощник для runit · `dotfiles/.themes/mygtktheme/` —
 GTK-тема · `dotfiles/.local/share/fonts/go-mono/` — шрифт Go Mono (BSD-3,

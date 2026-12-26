@@ -7,6 +7,10 @@ fuzzel, mako, pywal, btop, cava, fastfetch, Neovim and the `mygtktheme` GTK
 theme. The public repo contains only sanitized configs, scripts and generated
 assets; personal overrides belong in a separate private overlay.
 
+## Preview
+
+![mango-rice desktop preview](assets/preview.png)
+
 ## Install
 
 Requirements: Void Linux (glibc, x86_64), a regular user, `xbps-install` and
@@ -197,7 +201,7 @@ stock `mango` (autostart falls back to it automatically).
 
 ## Repository layout
 
-`dotfiles/` configs and scripts · `assets/` default wallpaper and fallback
+`dotfiles/` configs and scripts · `assets/` preview image, default wallpaper and fallback
 palette · `packages/` Void package lists · `build/` and `patches/` mango-ext
 build · `system/` runit helper · `dotfiles/.themes/mygtktheme/` GTK theme ·
 `dotfiles/.local/share/fonts/go-mono/` Go Mono (BSD-3, license included).
