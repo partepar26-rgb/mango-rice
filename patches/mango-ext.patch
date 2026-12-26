@@ -1,0 +1,32 @@
+diff --git a/src/mango.c b/src/mango.c
+index 40346ea..c9bc752 100644
+--- a/src/mango.c
++++ b/src/mango.c
+@@ -5067,9 +5067,10 @@ void motionnotify(uint32_t time, struct wlr_input_device *device, double dx,
+ 	/* Find the client under the pointer and send the event along. */
+ 	xytonode(cursor->x, cursor->y, &surface, &c, NULL, &sx, &sy);
+ 
+-	if (c && selmon && is_canvas_layout(selmon)) {
+-		uint32_t ctag = selmon->pertag->curtag;
+-		float czoom = selmon->pertag->canvas_zoom[ctag];
++	if (c && c->mon && is_canvas_layout(c->mon) && !c->isfullscreen &&
++		!c->ismaximizescreen) {
++		uint32_t ctag = c->mon->pertag->curtag;
++		float czoom = c->mon->pertag->canvas_zoom[ctag];
+ 		if (czoom != 1.0f) {
+ 			sx /= czoom;
+ 			sy /= czoom;
+@@ -5084,9 +5085,10 @@ void motionnotify(uint32_t time, struct wlr_input_device *device, double dx,
+ 		surface = seat->pointer_state.focused_surface;
+ 		sx = cursor->x - (l ? l->scene->node.x : w->geom.x);
+ 		sy = cursor->y - (l ? l->scene->node.y : w->geom.y);
+-		if (!l && selmon && is_canvas_layout(selmon)) {
+-			uint32_t ctag = selmon->pertag->curtag;
+-			float czoom = selmon->pertag->canvas_zoom[ctag];
++		if (!l && w->mon && is_canvas_layout(w->mon) &&
++			!w->isfullscreen && !w->ismaximizescreen) {
++			uint32_t ctag = w->mon->pertag->curtag;
++			float czoom = w->mon->pertag->canvas_zoom[ctag];
+ 			if (czoom != 1.0f) {
+ 				sx /= czoom;
+ 				sy /= czoom;

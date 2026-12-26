@@ -1,0 +1,49 @@
+# Void Linux packages required by the mango-rice base profile.
+# Format: one xbps package name per line, '#' starts a comment.
+
+# Compositor and core desktop
+mangowc
+Waybar
+foot
+fuzzel
+mako
+wbg
+pywal
+grim
+slurp
+wlr-randr
+wl-clipboard
+xwayland-satellite
+
+# Audio, session and policy
+pipewire
+wireplumber
+alsa-pipewire
+dbus
+elogind
+polkit
+lxqt-policykit
+gnome-keyring
+pavucontrol
+
+# Networking and portals
+NetworkManager
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+xdg-desktop-portal-wlr
+xdg-user-dirs
+
+# Fonts and icons
+fontconfig
+noto-fonts-emoji
+noto-fonts-ttf
+nerd-fonts-symbols-ttf
+adwaita-icon-theme
+
+# Screenshot helper (mango-shot) and CLI helpers
+python3
+python3-gobject
+gtk+3
+gdk-pixbuf
+libnotify
+procps-ng

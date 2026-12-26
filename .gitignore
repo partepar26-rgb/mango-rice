@@ -1,0 +1,13 @@
+# Runtime / editor junk
+*.swp
+*.swo
+*~
+.DS_Store
+__pycache__/
+*.pyc
+
+# Never commit personal or generated state
+*.bak
+*.bak-*
+.cache/
+.local/state/

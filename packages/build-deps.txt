@@ -1,0 +1,23 @@
+# Build dependencies for scenefx 0.4.1 and mango-ext (built by build/mango-ext.sh).
+# Installed only when the installer builds mango-ext (default behavior).
+# Void's packaged scenefx-devel is 0.5 (wlroots-0.20), so it is not listed here;
+# build/mango-ext.sh builds scenefx 0.4.1 from source against wlroots-0.19.
+base-devel
+git
+meson
+ninja
+pkg-config
+
+wayland-devel
+wayland-protocols
+wlroots0.19-devel
+libglvnd-devel
+libgbm-devel
+libdrm-devel
+pixman-devel
+libxkbcommon-devel
+libinput-devel
+pcre2-devel
+libdisplay-info-devel
+libliftoff-devel
+libseat-devel

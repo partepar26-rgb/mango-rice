@@ -1,0 +1,106 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 30,
+    "spacing": 8,
+
+    "margin-top": 10,
+    "margin-bottom": 0,
+    "margin-left": 10,
+    "margin-right": 10,
+
+    "modules-left": [
+	"custom/logo",
+	"mango/workspaces",
+        "mango/window",
+        "mango/layout"
+    ],
+
+    "modules-center": [
+        "clock"
+    ],
+
+    "modules-right": [
+        "mango/language",
+        "group/tray-drawer",
+        "custom/audio",
+        "network",
+        "custom/power"
+    ],
+
+    "custom/logo": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "fuzzel"
+    },
+
+    "mango/workspaces": {
+        "format": "{icon}",
+        "hide-empty": false,
+        "on-click": "activate",
+        "on-click-right": "toggle"
+    },
+
+    "mango/layout": {
+        "format": "{symbol}",
+        "format-S": "Scroller",
+        "format-DW": "Dwindle",
+        "tooltip": false
+    },
+
+    "mango/window": {
+        "format": "{}",
+        "max-length": 30,
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "{:L%A %H:%M}",
+        "interval": 1,
+        "tooltip": false
+    },
+
+    "mango/language": {
+        "format": "{}",
+        "tooltip": false
+    },
+
+    "group/tray-drawer": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 200,
+            "transition-left-to-right": false,
+            "click-to-reveal": true
+        },
+        "modules": ["custom/tray-arrow", "tray"]
+    },
+
+    "custom/tray-arrow": {
+	"format": "‹",
+        "tooltip": false
+    },
+
+    "tray": {
+        "icon-size": 14,
+        "spacing": 8
+    },
+
+    "custom/audio": {
+        "format": "",
+        "tooltip": false,
+        "on-click": "pavucontrol"
+    },
+
+    "network": {
+        "format-wifi": "",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤮 ",
+        "tooltip-format": "{essid} ({signalStrength}%)"
+    },
+
+    "custom/power": {
+        "format": " ",
+        "tooltip": false,
+        "on-click": "sh -c 'exec \"$HOME/.config/mango/waybar/scripts/fuzzel-powermenu.sh\"'"
+    }
+}

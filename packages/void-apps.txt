@@ -1,0 +1,9 @@
+# Optional app configs shipped in the "full" profile.
+firefox
+btop
+fastfetch
+cava
+neovim
+nwg-look
+papirus-icon-theme
+font-ibm-plex-ttf

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+  "type": "file",
+  "source": "~/.config/fastfetch/logo.txt",
+  "color": { "1": "white" }
+},
+  "display": {
+    "brightColor": false, 
+    "key": {
+      "width": 6
+    },
+  "color": {
+	  "title": "white"
+  }
+  },
+  "modules": [
+    { "type": "os", "key": "os" },
+    { "type": "kernel", "key": "kl" },
+    { "type": "shell", "key": "sh" },
+    { "type": "wm", "key": "wm" },
+    { "type": "terminal", "key": "tm" },
+    { "type": "disk", "key": "ds" }
+  ]
+}
+
