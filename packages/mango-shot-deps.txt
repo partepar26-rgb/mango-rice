@@ -1,0 +1,7 @@
+# Build dependencies for mango-shot (compiled by build/mango-shot.sh).
+# Installed for every profile because mango-shot is built by install.sh.
+
+base-devel
+pkg-config
+gtk+3-devel
+pango-devel

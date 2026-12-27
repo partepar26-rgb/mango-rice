@@ -165,11 +165,14 @@ monitorrule=name:^DP-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1
 - `mango-ext` подключает `~/.cache/wal/colors-mango-ext.conf`, если он есть;
   стоковый `mango` использует статические цвета. Шаблоны лежат в
   `~/.config/wal/templates/`.
-- `mango-shot` сохраняет PNG в `~/Pictures/Screenshots/` (переопределяется
-  `MANGO_SHOT_DIR`) и копирует в буфер через `wl-copy`. Бэкенд `mango-ext` или
-  стокового `mango` определяется автоматически; форсируется через
-  `MANGO_SHOT_BACKEND=mango|ext`. На нескольких мониторах область выбирается
-  через `slurp`. Ошибки — в `notify-send` и `$XDG_RUNTIME_DIR/mango-shot.log`.
+- `mango-shot` собирается при установке из `~/.local/src/mango-shot.c` в
+  `~/.local/bin/mango-shot`. Он сохраняет PNG в `~/Pictures/Screenshots/`
+  (переопределяется `MANGO_SHOT_DIR`) и копирует в буфер через `wl-copy`.
+  Бэкенд `mango-ext` или стокового `mango` определяется автоматически;
+  форсируется через `MANGO_SHOT_BACKEND=mango|ext`. Оверлей выделения
+  охватывает все мониторы (`Esc` или правая кнопка — отмена);
+  `MANGO_SHOT_GRIM` переопределяет `grim`. Ошибки — в `notify-send` и
+  `$XDG_RUNTIME_DIR/mango-shot.log`.
 
 ## Сборка mango-ext
 
@@ -188,12 +191,18 @@ monitorrule=name:^DP-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1
 Если сборка не нужна или не удалась, запустите `./install.sh --skip-mango-ext`
 — будет использоваться стоковый `mango` (автозапуск выберет его сам).
 
+`mango-shot` отдельно собирается `build/mango-shot.sh` в
+`~/.local/bin/mango-shot`; нужны пакеты из `packages/mango-shot-deps.txt`
+(`base-devel`, `pkg-config`, `gtk+3-devel`, `pango-devel`).
+`./build/mango-shot.sh --dry-run` покажет план сборки.
+
 ## Проблемы и откат
 
 - **Сборка:** установите пакеты из `packages/build-deps.txt` и повторите
   `./build/mango-ext.sh`; либо используйте `--skip-mango-ext`.
-- **Скриншоты:** проверьте `wlr-randr --json`, `grim`, `slurp`, `wl-copy` и
-  `python3 -c 'import gi'`; смотрите `$XDG_RUNTIME_DIR/mango-shot.log`.
+- **Скриншоты:** проверьте `wlr-randr --json`, `grim`, `wl-copy`; пересоберите
+  помощник через `./build/mango-shot.sh` и смотрите
+  `$XDG_RUNTIME_DIR/mango-shot.log`.
 - **Уведомления:** убедитесь, что установлен `mako`; он активируется по D-Bus,
   либо запустите `mako` вручную / `makoctl reload`.
 - **Перенесли репозиторий:** перезапустите `./install.sh` из нового места,
@@ -205,11 +214,11 @@ monitorrule=name:^DP-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1
 
 ## Структура
 
-`dotfiles/` — конфиги и скрипты · `assets/` — превью, обои по умолчанию и запасная
-палитра · `packages/` — списки пакетов Void · `build/` и `patches/` — сборка
-mango-ext · `system/` — помощник для runit · `dotfiles/.themes/mygtktheme/` —
-GTK-тема · `dotfiles/.local/share/fonts/go-mono/` — шрифт Go Mono (BSD-3,
-лицензия рядом).
+`dotfiles/` — конфиги, скрипты и исходники на C · `assets/` — превью, обои по
+умолчанию и запасная палитра · `packages/` — списки пакетов Void · `build/` и
+`patches/` — скрипты сборки (mango-ext, mango-shot) и патчи · `system/` —
+помощник для runit · `dotfiles/.themes/mygtktheme/` — GTK-тема ·
+`dotfiles/.local/share/fonts/go-mono/` — шрифт Go Mono (BSD-3, лицензия рядом).
 
 ## Лицензия
 

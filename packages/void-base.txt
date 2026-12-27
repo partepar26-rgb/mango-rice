@@ -10,7 +10,6 @@ mako
 wbg
 pywal
 grim
-slurp
 wlr-randr
 wl-clipboard
 xwayland-satellite
@@ -40,9 +39,7 @@ noto-fonts-ttf
 nerd-fonts-symbols-ttf
 adwaita-icon-theme
 
-# Screenshot helper (mango-shot) and CLI helpers
-python3
-python3-gobject
+# Screenshot helper (mango-shot) runtime and CLI helpers
 gtk+3
 gdk-pixbuf
 libnotify

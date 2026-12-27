@@ -27,6 +27,7 @@ STAMP="$(date +%Y%m%d-%H%M%S)"
 SUDO=""
 
 n_link=0
+n_build=0
 n_skip=0
 n_backup=0
 n_copy=0
@@ -258,6 +259,7 @@ read_package_list() {
 collect_packages() {
     {
         read_package_list "$PACKAGES/void-base.txt"
+        read_package_list "$PACKAGES/mango-shot-deps.txt"
         if [ "$PROFILE" = "full" ]; then
             read_package_list "$PACKAGES/void-apps.txt"
         fi
@@ -370,6 +372,48 @@ install_dotfiles() {
 
         install_link "$rel" "$src"
     done < <(collect_dotfiles)
+}
+
+# Compile the C mango-shot helper into ~/.local/bin/mango-shot. The binary is
+# a real file (not a symlink); the source itself is linked from dotfiles.
+install_mango_shot() {
+    local rel=".local/bin/mango-shot"
+    local dest="$HOME/$rel"
+    local src="$DOTFILES/.local/src/mango-shot.c"
+    local tmp_bin="$TMP_ROOT/mango-shot"
+
+    if [ -n "$OVERLAY" ] && [ -f "$OVERLAY/dotfiles/$rel" ]; then
+        act "[skip] mango-shot build (overlay supplies ~/$rel)"
+        n_skip=$((n_skip + 1))
+        return 0
+    fi
+    if [ -n "$OVERLAY" ] && [ -f "$OVERLAY/dotfiles/.local/src/mango-shot.c" ]; then
+        src="$OVERLAY/dotfiles/.local/src/mango-shot.c"
+    fi
+
+    if [ "$DRY_RUN" = 1 ]; then
+        MANGO_SHOT_SRC="$src" sh "$ROOT/build/mango-shot.sh" --output "$dest" --dry-run
+        return 0
+    fi
+
+    if ! MANGO_SHOT_SRC="$src" sh "$ROOT/build/mango-shot.sh" --output "$tmp_bin"; then
+        die "mango-shot build failed; install packages/mango-shot-deps.txt and rerun"
+    fi
+
+    ensure_parent_dirs "$rel"
+
+    if [ -f "$dest" ] && [ ! -L "$dest" ] && cmp -s -- "$tmp_bin" "$dest"; then
+        n_skip=$((n_skip + 1))
+        return 0
+    fi
+    if [ -e "$dest" ] || [ -L "$dest" ]; then
+        backup_item "$rel"
+    fi
+
+    cp -- "$tmp_bin" "$dest"
+    chmod 755 -- "$dest"
+    act "[build] ~/$rel <- ${src#"$ROOT"/}"
+    n_build=$((n_build + 1))
 }
 
 # ---------------------------------------------------------------------------
@@ -612,8 +656,9 @@ install_mango_ext
 log "[3/6] Runit services"
 enable_services
 
-log "[4/6] Dotfiles"
+log "[4/6] Dotfiles and mango-shot"
 install_dotfiles
+install_mango_shot
 
 log "[5/6] Runtime files and profile"
 seed_fallback_files
@@ -631,7 +676,7 @@ if [ "$DRY_RUN" = 1 ]; then
     log "Dry run complete: no changes were made."
 else
     log "Done."
-    log "  links: $n_link | skipped: $n_skip | backups: $n_backup | copies: $n_copy | profile edits: $n_edit"
+    log "  links: $n_link | built: $n_build | skipped: $n_skip | backups: $n_backup | copies: $n_copy | profile edits: $n_edit"
     if [ "$BACKUP_USED" = 1 ]; then
         log "  backup: $BACKUP_ROOT"
     fi

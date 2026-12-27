@@ -161,11 +161,13 @@ your output names, modes and positions.
 - `mango-ext` reads the optional `~/.cache/wal/colors-mango-ext.conf`; stock
   `mango` uses the static colors in its config. Templates live in
   `~/.config/wal/templates/`.
-- `mango-shot` saves PNGs to `~/Pictures/Screenshots/` (override with
-  `MANGO_SHOT_DIR`) and copies them via `wl-copy`. It auto-detects `mango-ext`
-  or stock `mango`; force it with `MANGO_SHOT_BACKEND=mango|ext`. On multiple
-  monitors, region selection uses `slurp`. Errors go to `notify-send` and
-  `$XDG_RUNTIME_DIR/mango-shot.log`.
+- `mango-shot` is compiled at install time from `~/.local/src/mango-shot.c`
+  into `~/.local/bin/mango-shot`. It saves PNGs to `~/Pictures/Screenshots/`
+  (override with `MANGO_SHOT_DIR`) and copies them via `wl-copy`. It
+  auto-detects `mango-ext` or stock `mango`; force it with
+  `MANGO_SHOT_BACKEND=mango|ext`. The region overlay spans all monitors
+  (`Esc` or right-click cancels); `MANGO_SHOT_GRIM` overrides `grim`. Errors
+  go to `notify-send` and `$XDG_RUNTIME_DIR/mango-shot.log`.
 
 ## Build mango-ext
 
@@ -184,12 +186,18 @@ and `mango-ext` coexist.
 If the build fails or is not needed, use `./install.sh --skip-mango-ext` and
 stock `mango` (autostart falls back to it automatically).
 
+`mango-shot` is built separately by `build/mango-shot.sh` into
+`~/.local/bin/mango-shot`; it needs `packages/mango-shot-deps.txt`
+(`base-devel`, `pkg-config`, `gtk+3-devel`, `pango-devel`).
+`./build/mango-shot.sh --dry-run` previews the compile.
+
 ## Troubleshooting and rollback
 
 - **Build issues:** install `packages/build-deps.txt` and rerun
   `./build/mango-ext.sh`; otherwise use `--skip-mango-ext`.
-- **Screenshots:** check `wlr-randr --json`, `grim`, `slurp`, `wl-copy` and
-  `python3 -c 'import gi'`; read `$XDG_RUNTIME_DIR/mango-shot.log`.
+- **Screenshots:** check `wlr-randr --json`, `grim`, `wl-copy`; rebuild the
+  helper with `./build/mango-shot.sh` and read
+  `$XDG_RUNTIME_DIR/mango-shot.log`.
 - **Notifications:** ensure `mako` is installed; it activates over D-Bus, or run
   `mako` manually / `makoctl reload`.
 - **Moved the repo:** rerun `./install.sh` from the new location to refresh
@@ -201,9 +209,10 @@ stock `mango` (autostart falls back to it automatically).
 
 ## Repository layout
 
-`dotfiles/` configs and scripts · `assets/` preview image, default wallpaper and fallback
-palette · `packages/` Void package lists · `build/` and `patches/` mango-ext
-build · `system/` runit helper · `dotfiles/.themes/mygtktheme/` GTK theme ·
+`dotfiles/` configs, scripts and C sources · `assets/` preview image, default
+wallpaper and fallback palette · `packages/` Void package lists · `build/` and
+`patches/` build scripts (mango-ext, mango-shot) and patches · `system/` runit
+helper · `dotfiles/.themes/mygtktheme/` GTK theme ·
 `dotfiles/.local/share/fonts/go-mono/` Go Mono (BSD-3, license included).
 
 ## License
