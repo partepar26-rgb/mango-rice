@@ -4,7 +4,8 @@
 
 Компактный набор конфигов для рабочего стола на **Void Linux**: `mango-ext`,
 Waybar, foot, fuzzel, mako, pywal, btop, cava, fastfetch, Neovim и GTK-тема
-`mygtktheme`. В публичном репозитории только обезличенные конфиги, скрипты и
+`mygtktheme` (GTK 3/4 с цветами pywal). В публичном репозитории только
+обезличенные конфиги, скрипты и
 сгенерированные ассеты; личные настройки выносятся в отдельный приватный
 оверлей.
 
@@ -58,8 +59,9 @@ cd ~/mango-rice
 - Добавляет в `~/.profile` управляемый блок `# >>> mango-rice >>>`, который
   подключает `~/.profile.d/rice.sh`: `PATH`, опциональные переменные NVIDIA,
   keyring, автозапуск на tty1. Повторный запуск идемпотентен.
-- Раскладывает обои по умолчанию и запасную палитру, генерирует pywal (если
-  `~/.cache/wal/colors.json` уже есть, сохраняет его без `--recolor`) и
+- Раскладывает обои по умолчанию и запасную палитру (включая
+  `~/.config/gtk-3.0/gtk.css` и `~/.config/gtk-4.0/gtk.css`), генерирует pywal
+  (если `~/.cache/wal/colors.json` уже есть, сохраняет его без `--recolor`) и
   обновляет `fc-cache`. Runtime-файлы цветов в `~/.config` остаются обычными
   файлами для pywal.
 
@@ -162,6 +164,12 @@ monitorrule=name:^DP-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1
   Waybar, fuzzel, mako, `wbg`, `makoctl` и `pywalfox`. Без аргумента
   восстанавливает последнюю палитру/обои (`wal -n -R`) или берёт обои по
   умолчанию.
+- GTK-тема `mygtktheme` берёт цвета из `~/.config/gtk-3.0/gtk.css` и
+  `~/.config/gtk-4.0/gtk.css`. Это обычные файлы, которые pywal генерирует из
+  шаблона `~/.config/wal/templates/colors-gtk.css`; `setwall.sh` обновляет их
+  вместе с остальными цветами. Статический CSS в `~/.themes/mygtktheme` —
+  запасной вариант для `--no-colors` и до первого запуска pywal. После смены
+  обоев перезапустите открытые GTK-приложения.
 - `mango-ext` подключает `~/.cache/wal/colors-mango-ext.conf`, если он есть;
   стоковый `mango` использует статические цвета. Шаблоны лежат в
   `~/.config/wal/templates/`.
@@ -205,6 +213,10 @@ monitorrule=name:^DP-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1
   `$XDG_RUNTIME_DIR/mango-shot.log`.
 - **Уведомления:** убедитесь, что установлен `mako`; он активируется по D-Bus,
   либо запустите `mako` вручную / `makoctl reload`.
+- **Не обновляются цвета GTK:** убедитесь, что `~/.config/gtk-3.0/gtk.css` и
+  `~/.config/gtk-4.0/gtk.css` — обычные файлы (а не симлинки, которые создаёт
+  nwg-look при «export GTK4 symlinks»), затем запустите
+  `~/.local/bin/setwall.sh` и перезапустите приложение.
 - **Перенесли репозиторий:** перезапустите `./install.sh` из нового места,
   чтобы обновить симлинки (старые уйдут в бэкап).
 - **NetworkManager (опционально):** `doas ln -s /etc/sv/NetworkManager /var/service/`.

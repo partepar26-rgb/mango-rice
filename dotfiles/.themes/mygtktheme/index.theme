@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=X-GNOME-Metatheme
 Name=mygtktheme
-Comment=Dark GTK theme, Tre Cime palette matching foot/Waybar
+Comment=Dark GTK theme with pywal colors (Tre Cime fallback)
 Encoding=UTF-8
 GtkTheme=mygtktheme

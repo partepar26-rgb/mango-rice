@@ -49,6 +49,13 @@ fi
 if [ -r "$WAL_DIR/mako" ] && [ -d "$HOME/.config/mako" ]; then
     cp -f "$WAL_DIR/mako" "$HOME/.config/mako/config" 2>/dev/null || true
 fi
+if [ -r "$WAL_DIR/colors-gtk.css" ]; then
+    for gtk_ver in 3.0 4.0; do
+        if [ -d "$HOME/.config/gtk-$gtk_ver" ]; then
+            cp -f "$WAL_DIR/colors-gtk.css" "$HOME/.config/gtk-$gtk_ver/gtk.css" 2>/dev/null || true
+        fi
+    done
+fi
 
 if [ "${MANGO_RICE_NO_WBG:-0}" != "1" ] && command -v wbg >/dev/null 2>&1; then
     pkill -x wbg 2>/dev/null || true

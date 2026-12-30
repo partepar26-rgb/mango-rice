@@ -1,8 +1,11 @@
 mygtktheme
 ==========
-GTK 3 / GTK 4 dark theme (Tre Cime palette).
+GTK 3 / GTK 4 dark theme with square controls. Colors come from pywal via
+~/.config/gtk-3.0/gtk.css and ~/.config/gtk-4.0/gtk.css (generated from
+~/.config/wal/templates/colors-gtk.css); setwall.sh refreshes them when the
+wallpaper changes.
 
-Palette:
+Static fallback palette (Tre Cime):
 background #14171D
 surface    #1C2027
 surface2   #2A2F38
@@ -15,8 +18,12 @@ red        #AB8E89
 green      #84916A
 yellow     #B0A883
 
-install.sh links this folder to ~/.themes/mygtktheme, which is what the
-Mango configs use via GTK_THEME=mygtktheme. To install manually for nwg-look:
+install.sh links this folder into ~/.themes/mygtktheme, which is what the
+Mango configs use via GTK_THEME=mygtktheme. To install manually for nwg-look
+(from the repo root):
 
-    mkdir -p ~/.themes
     cp -r mygtktheme ~/.themes/
+    cp assets/fallback/colors-gtk.css ~/.config/gtk-3.0/gtk.css
+    cp assets/fallback/colors-gtk.css ~/.config/gtk-4.0/gtk.css
+    cp dotfiles/.config/wal/templates/colors-gtk.css ~/.config/wal/templates/
+    ~/.local/bin/setwall.sh

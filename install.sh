@@ -430,12 +430,16 @@ seed_fallback_files() {
     install_fallback ".cache/wal/mako" "$fallback/mako-config"
     install_fallback ".cache/wal/colors-mango.conf" "$fallback/colors-mango.conf"
     install_fallback ".cache/wal/colors-mango-ext.conf" "$fallback/colors-mango-ext.conf"
+    install_fallback ".cache/wal/colors-gtk.css" "$fallback/colors-gtk.css"
 
-    # Runtime files read by Waybar, fuzzel and mako. They are real files in
-    # ~/.config so setwall.sh can refresh them without touching the repo.
+    # Runtime files read by Waybar, fuzzel, mako and GTK 3/4. They are real
+    # files in ~/.config so setwall.sh can refresh them without touching the
+    # repo.
     install_fallback ".config/waybar/colors-waybar.css" "$fallback/colors-waybar.css"
     install_fallback ".config/fuzzel/colors-fuzzel.ini" "$fallback/colors-fuzzel.ini"
     install_fallback ".config/mako/config" "$fallback/mako-config"
+    install_fallback ".config/gtk-3.0/gtk.css" "$fallback/colors-gtk.css"
+    install_fallback ".config/gtk-4.0/gtk.css" "$fallback/colors-gtk.css"
 
     # Bundled default wallpaper lives in its own wallmenu category.
     install_fallback "Pictures/wallpapers/default/default.png" "$ASSETS/wallpapers/default.png"
@@ -456,7 +460,9 @@ sync_runtime_colors_from_cache() {
     for mapping in \
         "colors-waybar.css:.config/waybar/colors-waybar.css:colors-waybar.css" \
         "colors-fuzzel.ini:.config/fuzzel/colors-fuzzel.ini:colors-fuzzel.ini" \
-        "mako:.config/mako/config:mako-config"; do
+        "mako:.config/mako/config:mako-config" \
+        "colors-gtk.css:.config/gtk-3.0/gtk.css:colors-gtk.css" \
+        "colors-gtk.css:.config/gtk-4.0/gtk.css:colors-gtk.css"; do
         IFS=':' read -r name rel fallback_file <<< "$mapping"
         src="$cache_dir/$name"
         dest="$HOME/$rel"
@@ -484,6 +490,13 @@ seed_colors() {
         if [ "$DRY_RUN" = 1 ]; then
             act "[keep] existing pywal palette in ${cache_dir#"$HOME"/} (use --recolor to regenerate)"
             return 0
+        fi
+        # Cache from an older install may lack the GTK template output: re-export
+        # the existing palette through all templates without changing it.
+        if { [ ! -e "$cache_dir/colors-gtk.css" ] || \
+            cmp -s -- "$cache_dir/colors-gtk.css" "$ASSETS/fallback/colors-gtk.css"; } && \
+            command -v wal >/dev/null 2>&1; then
+            wal -n -R >/dev/null 2>&1 || true
         fi
         sync_runtime_colors_from_cache "$cache_dir"
         act "[keep] existing pywal palette in ${cache_dir#"$HOME"/} (use --recolor to regenerate)"
