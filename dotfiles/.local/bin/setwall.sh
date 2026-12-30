@@ -51,8 +51,10 @@ if [ -r "$WAL_DIR/mako" ] && [ -d "$HOME/.config/mako" ]; then
 fi
 if [ -r "$WAL_DIR/colors-gtk.css" ]; then
     for gtk_ver in 3.0 4.0; do
+        gtk_dest="$HOME/.config/gtk-$gtk_ver/gtk.css"
         if [ -d "$HOME/.config/gtk-$gtk_ver" ]; then
-            cp -f "$WAL_DIR/colors-gtk.css" "$HOME/.config/gtk-$gtk_ver/gtk.css" 2>/dev/null || true
+            [ -L "$gtk_dest" ] && rm -f -- "$gtk_dest"
+            cp -f -- "$WAL_DIR/colors-gtk.css" "$gtk_dest" 2>/dev/null || true
         fi
     done
 fi
