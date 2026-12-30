@@ -5,5 +5,4 @@ fastfetch
 cava
 neovim
 nwg-look
-papirus-icon-theme
 font-ibm-plex-ttf

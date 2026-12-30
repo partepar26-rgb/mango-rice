@@ -17,6 +17,12 @@
 - **mygtktheme** (`dotfiles/.themes/mygtktheme/`) — тема GTK, входящая в
   состав этого набора конфигов; цвета берутся из палитры pywal, статическая
   палитра Tre Cime — запасная; лицензия MIT.
+- **YAMIS** (`assets/icons/YAMIS.tar.gz`) — монохромная тема иконок
+  yet-another-monochrome-icon-set от Dirn, upstream
+  `googIyEYES/YAMIS` @ `24c02f6bb7bcd356e49df22f6942b078b66700fd`;
+  лицензия GPL-3.0 (`YAMIS/LICENSE` и `YAMIS/Authors` внутри архива). Архив
+  распространяется без изменений; `install.sh` распаковывает его в
+  `~/.local/share/icons/YAMIS`.
 - **Остальные конфиги, скрипты и обои по умолчанию** — часть `mango-rice`;
   лицензия MIT. Обои `assets/wallpapers/default.png` сгенерированы специально
   для этого репозитория.

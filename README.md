@@ -62,6 +62,12 @@ Reboot or re-login and sign in on **tty1**: `~/.profile` runs `mango-ext` via
   keeps an existing `~/.cache/wal/colors.json` unless `--recolor` is given, and
   updates `fc-cache`. Runtime color files in `~/.config` stay real files for
   pywal.
+- Extracts the bundled **YAMIS** icon theme to
+  `~/.local/share/icons/YAMIS` (an existing copy or overlay-provided theme is
+  kept) and creates default GTK 3/4 `settings.ini` files selecting `YAMIS` and
+  the `Adwaita` cursor when missing. Existing `settings.ini` files are never
+  overwritten. `papirus-icon-theme` is part of the base set because YAMIS
+  inherits `Papirus-Dark`.
 
 ## Keybindings
 
@@ -222,10 +228,11 @@ stock `mango` (autostart falls back to it automatically).
 ## Repository layout
 
 `dotfiles/` configs, scripts and C sources · `assets/` preview image, default
-wallpaper and fallback palette · `packages/` Void package lists · `build/` and
-`patches/` build scripts (mango-ext, mango-shot) and patches · `system/` runit
-helper · `dotfiles/.themes/mygtktheme/` GTK theme ·
-`dotfiles/.local/share/fonts/go-mono/` Go Mono (BSD-3, license included).
+wallpaper, fallback palette, GTK fallback settings and YAMIS icon archive ·
+`packages/` Void package lists · `build/` and `patches/` build scripts
+(mango-ext, mango-shot) and patches · `system/` runit helper ·
+`dotfiles/.themes/mygtktheme/` GTK theme · `dotfiles/.local/share/fonts/go-mono/`
+Go Mono (BSD-3, license included).
 
 ## License
 

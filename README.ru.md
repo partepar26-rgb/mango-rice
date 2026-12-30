@@ -64,6 +64,12 @@ cd ~/mango-rice
   (если `~/.cache/wal/colors.json` уже есть, сохраняет его без `--recolor`) и
   обновляет `fc-cache`. Runtime-файлы цветов в `~/.config` остаются обычными
   файлами для pywal.
+- Распаковывает встроенную тему иконок **YAMIS** в
+  `~/.local/share/icons/YAMIS` (уже установленная копия или тема из оверлея не
+  перезаписываются) и при отсутствии создаёт стандартные `settings.ini` для
+  GTK 3/4 с иконками `YAMIS` и курсором `Adwaita`. Существующие
+  `settings.ini` не перезаписываются. Пакет `papirus-icon-theme` входит в
+  базовый набор, потому что YAMIS наследует `Papirus-Dark`.
 
 ## Клавиши
 
@@ -227,10 +233,11 @@ monitorrule=name:^DP-1$,width:2560,height:1440,refresh:144,x:0,y:0,scale:1
 ## Структура
 
 `dotfiles/` — конфиги, скрипты и исходники на C · `assets/` — превью, обои по
-умолчанию и запасная палитра · `packages/` — списки пакетов Void · `build/` и
-`patches/` — скрипты сборки (mango-ext, mango-shot) и патчи · `system/` —
-помощник для runit · `dotfiles/.themes/mygtktheme/` — GTK-тема ·
-`dotfiles/.local/share/fonts/go-mono/` — шрифт Go Mono (BSD-3, лицензия рядом).
+умолчанию, запасная палитра, запасные настройки GTK и архив иконок YAMIS ·
+`packages/` — списки пакетов Void · `build/` и `patches/` — скрипты сборки
+(mango-ext, mango-shot) и патчи · `system/` — помощник для runit ·
+`dotfiles/.themes/mygtktheme/` — GTK-тема · `dotfiles/.local/share/fonts/go-mono/`
+— шрифт Go Mono (BSD-3, лицензия рядом).
 
 ## Лицензия
 

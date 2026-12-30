@@ -31,6 +31,7 @@ n_build=0
 n_skip=0
 n_backup=0
 n_copy=0
+n_icon=0
 n_edit=0
 
 usage() {
@@ -213,13 +214,20 @@ install_link() {
 
 # Copy a fallback/runtime file if the target is missing or is a symlink.
 # Existing regular files are left alone so user state is never clobbered.
+# The optional fourth argument set to 0 also leaves symlinks untouched (used
+# for settings.ini, where an overlay-provided link must win).
 install_fallback() {
     local rel="$1"
     local src="$2"
     local dest="$HOME/$rel"
     local replace_regular="${3:-0}"
+    local replace_symlink="${4:-1}"
 
     if [ -f "$dest" ] && [ ! -L "$dest" ] && [ "$replace_regular" = 0 ]; then
+        n_skip=$((n_skip + 1))
+        return 0
+    fi
+    if [ "$replace_symlink" = 0 ] && [ -L "$dest" ]; then
         n_skip=$((n_skip + 1))
         return 0
     fi
@@ -374,6 +382,57 @@ install_dotfiles() {
     done < <(collect_dotfiles)
 }
 
+# Install the bundled YAMIS icon theme as real files. Existing themes are kept
+# (including a user-installed copy), and an overlay can supply its own
+# dotfiles/.local/share/icons/YAMIS/ directory.
+install_icon_theme() {
+    local archive="$ASSETS/icons/YAMIS.tar.gz"
+    local expected="3413d300ce9ccfcc56805e2d44be702c00606fea1964abf5adbd12f7469d826b"
+    local rel=".local/share/icons/YAMIS"
+    local dest="$HOME/$rel"
+    local icons_root="$HOME/.local/share/icons"
+    local unpack="$TMP_ROOT/yamis-unpack"
+    local actual
+
+    if [ -n "$OVERLAY" ] && [ -d "$OVERLAY/dotfiles/$rel" ]; then
+        act "[skip] YAMIS icon theme (overlay supplies ~/$rel)"
+        n_skip=$((n_skip + 1))
+        return 0
+    fi
+    if [ -f "$dest/index.theme" ]; then
+        n_skip=$((n_skip + 1))
+        return 0
+    fi
+    [ -f "$archive" ] || die "YAMIS icon archive not found: $archive"
+
+    if command -v sha256sum >/dev/null 2>&1; then
+        actual="$(sha256sum -- "$archive" | awk '{print $1}')"
+        [ "$actual" = "$expected" ] || die "YAMIS archive checksum mismatch: $archive"
+    else
+        warn "sha256sum not found; skipping YAMIS archive checksum verification"
+    fi
+
+    if [ "$DRY_RUN" = 1 ]; then
+        act "[icons] ~/$rel <- ${archive#"$ROOT"/}"
+        n_icon=$((n_icon + 1))
+        return 0
+    fi
+
+    rm -rf -- "$unpack"
+    mkdir -p -- "$unpack"
+    tar -xzf "$archive" -C "$unpack"
+    [ -f "$unpack/YAMIS/index.theme" ] || die "YAMIS archive is missing YAMIS/index.theme"
+
+    ensure_parent_dirs "$rel"
+    if [ -e "$dest" ] || [ -L "$dest" ]; then
+        backup_item "$rel"
+    fi
+    mkdir -p -- "$icons_root"
+    mv -- "$unpack/YAMIS" "$dest"
+    act "[icons] ~/$rel <- ${archive#"$ROOT"/}"
+    n_icon=$((n_icon + 1))
+}
+
 # Compile the C mango-shot helper into ~/.local/bin/mango-shot. The binary is
 # a real file (not a symlink); the source itself is linked from dotfiles.
 install_mango_shot() {
@@ -440,6 +499,11 @@ seed_fallback_files() {
     install_fallback ".config/mako/config" "$fallback/mako-config"
     install_fallback ".config/gtk-3.0/gtk.css" "$fallback/colors-gtk.css"
     install_fallback ".config/gtk-4.0/gtk.css" "$fallback/colors-gtk.css"
+
+    # Default GTK settings (theme, YAMIS icons, Adwaita cursor). Only created
+    # when missing; an existing settings.ini or overlay link is preserved.
+    install_fallback ".config/gtk-3.0/settings.ini" "$fallback/gtk-settings.ini" 0 0
+    install_fallback ".config/gtk-4.0/settings.ini" "$fallback/gtk-settings.ini" 0 0
 
     # Bundled default wallpaper lives in its own wallmenu category.
     install_fallback "Pictures/wallpapers/default/default.png" "$ASSETS/wallpapers/default.png"
@@ -643,6 +707,16 @@ refresh_caches() {
             act "[cache] refreshed font cache"
         fi
     fi
+    if command -v gtk-update-icon-cache >/dev/null 2>&1 && \
+        [ -f "$HOME/.local/share/icons/YAMIS/index.theme" ]; then
+        if [ "$DRY_RUN" = 1 ]; then
+            act "[cache] would run gtk-update-icon-cache ~/.local/share/icons/YAMIS"
+        else
+            gtk-update-icon-cache -q -t -f "$HOME/.local/share/icons/YAMIS" >/dev/null 2>&1 || \
+                warn "gtk-update-icon-cache failed (YAMIS icons still work)"
+            act "[cache] refreshed YAMIS icon cache"
+        fi
+    fi
 }
 
 # ---------------------------------------------------------------------------
@@ -669,8 +743,9 @@ install_mango_ext
 log "[3/6] Runit services"
 enable_services
 
-log "[4/6] Dotfiles and mango-shot"
+log "[4/6] Dotfiles, icons and mango-shot"
 install_dotfiles
+install_icon_theme
 install_mango_shot
 
 log "[5/6] Runtime files and profile"
@@ -689,7 +764,7 @@ if [ "$DRY_RUN" = 1 ]; then
     log "Dry run complete: no changes were made."
 else
     log "Done."
-    log "  links: $n_link | built: $n_build | skipped: $n_skip | backups: $n_backup | copies: $n_copy | profile edits: $n_edit"
+    log "  links: $n_link | built: $n_build | icons: $n_icon | skipped: $n_skip | backups: $n_backup | copies: $n_copy | profile edits: $n_edit"
     if [ "$BACKUP_USED" = 1 ]; then
         log "  backup: $BACKUP_ROOT"
     fi
